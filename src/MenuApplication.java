@@ -2,6 +2,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class MenuApplication extends JFrame {
     
@@ -41,10 +43,21 @@ public class MenuApplication extends JFrame {
     
     private void displayDateTime() {
         LocalDateTime currentDateTime = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm:ss a");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy HH:mm:ss a");
         String formattedDateTime = currentDateTime.format(formatter);
         textArea.setText(formattedDateTime);
     }
+
+    private void saveLog() {
+        try (FileWriter writer = new FileWriter("log.txt")) {
+            writer.write(textArea.getText());
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Error saving log: " + e.getMessage());
+            return;
+        }
+        JOptionPane.showMessageDialog(this, "Log saved successfully.");
+    }
+    
 
     private void createMenu() {
         menuBar = new JMenuBar();
@@ -64,7 +77,7 @@ public class MenuApplication extends JFrame {
         setJMenuBar(menuBar);
        
         dateTimeItem.addActionListener(e-> displayDateTime());
-        saveLogItem.addActionListener(e -> textArea.setText("Save Log selected"));
+        saveLogItem.addActionListener(e -> saveLog());
         backgroundItem.addActionListener(e -> textArea.setText("Change Background selected")); 
         exitItem.addActionListener(e -> textArea.setText("Exit selected"));
 
