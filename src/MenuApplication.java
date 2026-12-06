@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Random;
 
 public class MenuApplication extends JFrame {
     
@@ -23,7 +24,8 @@ public class MenuApplication extends JFrame {
         setSize(300, 300);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-
+        
+       
         mainPanel = new JPanel();
         mainPanel.setLayout(new BorderLayout());
         mainPanel.setBorder(BorderFactory.createEmptyBorder(25, 25, 25, 25));
@@ -33,13 +35,17 @@ public class MenuApplication extends JFrame {
 
         mainPanel.add(new JScrollPane(textArea), BorderLayout.CENTER);
 
+        
         add(mainPanel);
 
+        randomGreen = generateRandomGreen();
+        
         createMenu();
         
         setVisible(true);
         
     }
+    
     
     private void displayDateTime() {
         LocalDateTime currentDateTime = LocalDateTime.now();
@@ -57,6 +63,20 @@ public class MenuApplication extends JFrame {
         }
         JOptionPane.showMessageDialog(this, "Log saved successfully.");
     }
+
+    private Color randomGreen;
+    private Color generateRandomGreen() {
+        Random random = new Random();
+        float hue = 0.25f + random.nextFloat() / 6.0f;;
+        return Color.getHSBColor(hue, 0.30f, 0.46f);
+    }
+
+    private void changeBackgroundColor() {
+        mainPanel.setBackground(randomGreen);
+        getContentPane().setBackground(randomGreen);
+    }
+
+    
     
 
     private void createMenu() {
@@ -78,7 +98,7 @@ public class MenuApplication extends JFrame {
        
         dateTimeItem.addActionListener(e-> displayDateTime());
         saveLogItem.addActionListener(e -> saveLog());
-        backgroundItem.addActionListener(e -> textArea.setText("Change Background selected")); 
+        backgroundItem.addActionListener(e -> changeBackgroundColor()); 
         exitItem.addActionListener(e -> textArea.setText("Exit selected"));
 
     }          
