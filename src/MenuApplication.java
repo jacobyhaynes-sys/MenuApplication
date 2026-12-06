@@ -49,7 +49,7 @@ public class MenuApplication extends JFrame {
     
     private void displayDateTime() {
         LocalDateTime currentDateTime = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy HH:mm:ss a");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy HH:mm:ss ");
         String formattedDateTime = currentDateTime.format(formatter);
         textArea.setText(formattedDateTime);
     }
