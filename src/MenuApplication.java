@@ -1,5 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class MenuApplication extends JFrame {
     
@@ -37,6 +39,13 @@ public class MenuApplication extends JFrame {
         
     }
     
+    private void displayDateTime() {
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm:ss a");
+        String formattedDateTime = currentDateTime.format(formatter);
+        textArea.setText(formattedDateTime);
+    }
+
     private void createMenu() {
         menuBar = new JMenuBar();
         optionsMenu = new JMenu("Options");
@@ -54,7 +63,7 @@ public class MenuApplication extends JFrame {
         menuBar.add(optionsMenu);
         setJMenuBar(menuBar);
        
-        dateTimeItem.addActionListener(e-> textArea.setText("Date and Time selected"));
+        dateTimeItem.addActionListener(e-> displayDateTime());
         saveLogItem.addActionListener(e -> textArea.setText("Save Log selected"));
         backgroundItem.addActionListener(e -> textArea.setText("Change Background selected")); 
         exitItem.addActionListener(e -> textArea.setText("Exit selected"));
