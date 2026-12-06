@@ -76,6 +76,9 @@ public class MenuApplication extends JFrame {
         getContentPane().setBackground(randomGreen);
     }
 
+    private void exitApplication() {
+        System.exit(0);
+    }
     
     
 
@@ -99,7 +102,7 @@ public class MenuApplication extends JFrame {
         dateTimeItem.addActionListener(e-> displayDateTime());
         saveLogItem.addActionListener(e -> saveLog());
         backgroundItem.addActionListener(e -> changeBackgroundColor()); 
-        exitItem.addActionListener(e -> textArea.setText("Exit selected"));
+        exitItem.addActionListener(e -> exitApplication());
 
     }          
     public static void main(String[] args) {
