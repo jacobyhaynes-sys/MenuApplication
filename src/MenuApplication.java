@@ -67,7 +67,7 @@ public class MenuApplication extends JFrame {
     private Color randomGreen;
     private Color generateRandomGreen() {
         Random random = new Random();
-        float hue = 0.25f + random.nextFloat() / 6.0f;;
+        float hue = 0.25f + random.nextFloat() / 6.0f;
         return Color.getHSBColor(hue, 0.30f, 0.46f);
     }
 
