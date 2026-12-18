@@ -17,7 +17,8 @@ public class MenuApplication extends JFrame {
     private JMenuItem saveLogItem;
     private JMenuItem backgroundItem;
     private JMenuItem exitItem;
-
+    
+    private Color randomGreen;
 
     public MenuApplication() {
         setTitle("Menus Application");
@@ -64,7 +65,7 @@ public class MenuApplication extends JFrame {
         JOptionPane.showMessageDialog(this, "Log saved successfully.");
     }
 
-    private Color randomGreen;
+    
     private Color generateRandomGreen() {
         Random random = new Random();
         float hue = 0.25f + random.nextFloat() / 6.0f;
@@ -86,9 +87,14 @@ public class MenuApplication extends JFrame {
         menuBar = new JMenuBar();
         optionsMenu = new JMenu("Options");
 
+        String hexColor = String.format("#%02x%02x%02x", 
+            randomGreen.getRed(), 
+            randomGreen.getGreen(), 
+            randomGreen.getBlue());
+
         dateTimeItem = new JMenuItem("Date and Time");
         saveLogItem = new JMenuItem("Save Log");
-        backgroundItem = new JMenuItem("Change Background");
+        backgroundItem = new JMenuItem("Change Background" + " " + hexColor);
         exitItem = new JMenuItem("Exit");
 
         optionsMenu.add(dateTimeItem);
@@ -103,6 +109,8 @@ public class MenuApplication extends JFrame {
         saveLogItem.addActionListener(e -> saveLog());
         backgroundItem.addActionListener(e -> changeBackgroundColor()); 
         exitItem.addActionListener(e -> exitApplication());
+
+        
 
     }          
     public static void main(String[] args) {
